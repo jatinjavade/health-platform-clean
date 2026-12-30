@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Horizon Finance — Health Intelligence Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0d1117; --ink-2:#374151; --ink-3:#6b7280; --ink-4:#9ca3af;
+  --surface:#ffffff; --surface-2:#f9fafb; --surface-3:#f3f4f6;
+  --border:#e5e7eb; --border-strong:#d1d5db;
+  --brand:#1a3a5c; --brand-mid:#2563eb; --brand-light:#dbeafe;
+  --teal:#0d9488; --teal-bg:#f0fdfa; --teal-border:#99f6e4;
+  --green:#16a34a; --green-bg:#f0fdf4; --green-border:#bbf7d0;
+  --amber:#d97706; --amber-bg:#fffbeb; --amber-border:#fde68a;
+  --red:#dc2626; --red-bg:#fef2f2; --red-border:#fecaca;
+  --purple:#7c3aed; --purple-bg:#f5f3ff; --purple-border:#ddd6fe;
+  --r:8px; --r-lg:14px; --r-xl:20px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:var(--ink);font-size:14px;line-height:1.6;}
+.page{max-width:1180px;margin:0 auto;padding:20px 20px 60px;}
+button{font-family:inherit;cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(240,244,248,.92);backdrop-filter:blur(8px);
+  padding:14px 0;margin-bottom:18px;border-bottom:1px solid var(--border);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.brand-mark{display:flex;align-items:center;gap:10px;}
+.brand-mark .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);}
+.brand-mark-text{font-family:'DM Serif Display',serif;font-size:17px;color:var(--brand);}
+.brand-mark-sub{font-size:10.5px;color:var(--ink-3);letter-spacing:.4px;text-transform:uppercase;font-weight:700;}
+
+.actions-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.search-wrap{position:relative;flex:1;max-width:320px;min-width:200px;}
+.search-input{width:100%;padding:9px 14px 9px 34px;border-radius:20px;border:1px solid var(--border-strong);
+  font-size:12.5px;background:white;outline:none;transition:border-color .15s,box-shadow .15s;}
+.search-input:focus{border-color:var(--brand-mid);box-shadow:0 0 0 3px var(--brand-light);}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.5;}
+.search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:white;border:1px solid var(--border);
+  border-radius:var(--r);box-shadow:var(--shadow);max-height:280px;overflow-y:auto;z-index:60;display:none;}
+.search-results.show{display:block;}
+.search-result-row{padding:9px 14px;font-size:12.5px;border-bottom:1px solid var(--surface-3);display:flex;justify-content:space-between;align-items:center;transition:background .1s;cursor:pointer;}
+.search-result-row:last-child{border-bottom:none;}
+.search-result-row:hover{background:var(--surface-2);}
+.search-result-name{font-weight:600;}
+.search-result-meta{color:var(--ink-3);font-size:11px;}
+.search-empty{padding:14px;font-size:12px;color:var(--ink-3);text-align:center;}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:18px;border:1px solid var(--border-strong);
+  background:white;font-size:12px;font-weight:600;color:var(--ink-2);transition:background .12s,border-color .12s;}
+.btn:hover{background:var(--surface-2);border-color:var(--ink-4);}
+.btn.primary{background:var(--brand);color:white;border-color:var(--brand);}
+.btn.primary:hover{background:#132c47;}
+
+/* BREADCRUMB */
+.breadcrumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-bottom:18px;}
+.crumb{color:var(--ink-3);padding:5px 10px;border-radius:14px;transition:background .12s,color .12s;font-weight:500;}
+.crumb.clickable{cursor:pointer;}
+.crumb.clickable:hover{background:var(--surface-3);color:var(--ink);}
+.crumb.current{color:var(--brand);font-weight:700;background:var(--brand-light);}
+.crumb-sep{color:var(--ink-4);font-size:11px;}
+
+.view{animation:fadeIn .28s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* BATCH PROGRESS BAR */
+.progress-card{background:white;border:1px solid var(--brand-light);border-radius:var(--r-lg);padding:14px 20px;margin-bottom:18px;display:none;box-shadow:var(--shadow-sm);}
+.progress-card.show{display:block;}
+.progress-bar-bg{height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden;margin:8px 0 4px;}
+.progress-bar-fill{height:8px;background:var(--teal);border-radius:4px;width:0%;transition:width .3s ease;}
+
+/* LAYOUT */
+.section-label{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.card{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);padding:24px 26px;margin-bottom:18px;}
+.card-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--brand);margin-bottom:4px;}
+.card-sub{font-size:12px;color:var(--ink-3);margin-bottom:18px;}
+
+/* GAUGE */
+.gauge-wrap{display:flex;align-items:center;gap:36px;flex-wrap:wrap;}
+.gauge{position:relative;width:170px;height:170px;flex-shrink:0;}
+.gauge svg{transform:rotate(-90deg);}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.gauge-score{font-family:'DM Serif Display',serif;font-size:38px;line-height:1;}
+.gauge-label{font-size:9.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-top:2px;}
+.gauge-band{font-size:11.5px;font-weight:700;margin-top:6px;padding:3px 10px;border-radius:10px;}
+
+/* CATEGORY GRID */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cat-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 18px 16px;background:var(--surface);
+  cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden;text-align:left;width:100%;}
+.cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--border-strong);}
+.cat-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.cat-icon{font-size:22px;}
+.cat-score{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;}
+.cat-name{font-size:13.5px;font-weight:700;margin-bottom:2px;}
+.cat-weight{font-size:10.5px;color:var(--ink-3);margin-bottom:12px;}
+.cat-arrow{position:absolute;top:16px;right:16px;font-size:13px;color:var(--ink-4);opacity:0;transition:opacity .15s,transform .15s;}
+.cat-card:hover .cat-arrow{opacity:1;transform:translateX(2px);}
+
+/* STACKED BAR */
+.stacked-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;}
+.seg{transition:filter .12s,transform .12s;}
+.seg-legend{display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:5px;color:var(--ink-3);}
+
+/* STATUS CARDS */
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+.status-card{border-radius:var(--r-lg);border:1px solid;padding:20px;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;width:100%;background:none;}
+.status-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.status-card.normal{background:var(--green-bg);border-color:var(--green-border);}
+.status-card.borderline{background:var(--amber-bg);border-color:var(--amber-border);}
+.status-card.abnormal{background:var(--red-bg);border-color:var(--red-border);}
+.status-card-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.status-card.normal .status-card-label{color:var(--green);}
+.status-card.borderline .status-card-label{color:var(--amber);}
+.status-card.abnormal .status-card-label{color:var(--red);}
+.status-card-count{font-family:'DM Serif Display',serif;font-size:34px;line-height:1;margin-bottom:4px;}
+.status-card-pct{font-size:12px;color:var(--ink-3);margin-bottom:10px;}
+.status-card-cta{font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:4px;}
+.status-card.normal .status-card-cta{color:var(--green);}
+.status-card.borderline .status-card-cta{color:var(--amber);}
+.status-card.abnormal .status-card-cta{color:var(--red);}
+
+/* EMPLOYEE TABLE */
+.table-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.result-count{font-size:12.5px;color:var(--ink-3);}
+.mini-search{padding:7px 12px;border-radius:16px;border:1px solid var(--border-strong);font-size:12px;width:220px;outline:none;}
+.mini-search:focus{border-color:var(--brand-mid);}
+.emp-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.emp-table th{background:var(--brand);color:white;font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.5px;padding:10px 14px;text-align:left;}
+.emp-table th:last-child, .emp-table td:last-child{text-align:right;}
+.emp-table td{padding:11px 14px;border-bottom:1px solid var(--surface-3);}
+.emp-row{cursor:pointer;transition:background .1s;}
+.emp-row:hover td{background:var(--surface-2);}
+.emp-name{font-weight:700;}
+.emp-id{color:var(--ink-3);font-family:'JetBrains Mono',monospace;font-size:11px;}
+.badge{display:inline-flex;padding:3px 10px;border-radius:10px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+.badge.normal{background:var(--green-bg);color:var(--green);}
+.badge.borderline{background:var(--amber-bg);color:var(--amber);}
+.badge.abnormal{background:var(--red-bg);color:var(--red);}
+.chev{color:var(--ink-4);font-size:13px;}
+.empty-state{text-align:center;padding:40px 20px;color:var(--ink-3);font-size:13px;}
+
+/* EMPLOYEE REPORT */
+.emp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:6px;}
+.emp-avatar{width:54px;height:54px;border-radius:50%;background:var(--brand-light);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:20px;flex-shrink:0;}
+.emp-header-info{display:flex;gap:16px;align-items:center;}
+.emp-header-name{font-family:'DM Serif Display',serif;font-size:22px;color:var(--brand);}
+.emp-header-meta{font-size:12px;color:var(--ink-3);margin-top:3px;}
+.emp-meta-chip{display:inline-flex;padding:5px 12px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--ink-2);}
+
+.param-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+.param-tile{border-radius:var(--r);border:1px solid var(--border);padding:14px 16px;background:var(--surface-2);}
+.param-tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.param-tile-name{font-size:12px;font-weight:700;}
+.param-tile-val{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;}
+.param-tile-unit{font-size:10px;color:var(--ink-3);margin-top:2px;}
+.param-tile.normal{border-left:4px solid var(--green);}
+.param-tile.borderline{border-left:4px solid var(--amber);}
+.param-tile.abnormal{border-left:4px solid var(--red);}
+.param-tile.normal .param-tile-val{color:var(--green);}
+.param-tile.borderline .param-tile-val{color:var(--amber);}
+.param-tile.abnormal .param-tile-val{color:var(--red);}
+
+.rec-box{border-radius:var(--r);padding:14px 16px;border:1px solid;margin-top:10px;font-size:12.5px;line-height:1.6;}
+.rec-box.red{background:var(--red-bg);border-color:var(--red-border);color:#7f1d1d;}
+.rec-box.amber{background:var(--amber-bg);border-color:var(--amber-border);color:#78350f;}
+.rec-box.green{background:var(--green-bg);border-color:var(--green-border);color:#14532d;}
+
+.legend{display:flex;gap:16px;font-size:11px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:5px;color:var(--ink-2);}
+.legend-swatch{width:11px;height:11px;border-radius:3px;}
+
+@media(max-width:760px){
+  .cat-grid,.status-grid,.param-grid{grid-template-columns:1fr;}
+  .search-wrap{max-width:100%;order:3;flex-basis:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark">
+      <span class="dot"></span>
+      <div>
+        <div class="brand-mark-text">Horizon Finance</div>
+        <div class="brand-mark-sub">Health Intelligence Dashboard</div>
+      </div>
+    </div>
+    <div class="actions-wrap">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="globalSearch" placeholder="Search employee by name or ID…" autocomplete="off">
+        <div class="search-results" id="globalSearchResults"></div>
+      </div>
+      <a href="/report" class="btn" style="text-decoration:none;color:var(--brand);font-weight:700;">
+        <span>📄 Executive Report</span>
+      </a>
+      <label class="btn primary" style="margin:0;">
+        <span>📤 Upload PDFs / ZIP</span>
+        <input type="file" id="pdfUploadInput" multiple accept=".pdf,.zip" style="display:none;">
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="progress-card" id="progressCard">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+      <span id="progressText">Processing Bulk Upload...</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBarFill"></div>
+    </div>
+    <div style="font-size:11px;color:var(--ink-3);" id="progressSub">Running background Multimodal Vision AI extraction</div>
+  </div>
+
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div id="app" class="view"></div>
+</div>
+
+<script>
+let state = { view:'org', categoryKey:null, status:null, employeeId:null, listSearch:'' };
+let liveOrgData = null;
+
+async function fetchOrgScore() {
+  try {
+    const res = await fetch('/api/v1/dashboard/org-score');
+    if (res.ok) {
+      liveOrgData = await res.json();
+    }
+  } catch (e) {
+    console.error('Failed to load live org score:', e);
+  }
+}
+
+function nav(next){ state = Object.assign({}, state, next); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+async function render(){
+  if (!liveOrgData) await fetchOrgScore();
+  renderBreadcrumb();
+  const app = document.getElementById('app');
+  app.classList.remove('view'); void app.offsetWidth; app.classList.add('view');
+  
+  if(state.view==='org') app.innerHTML = viewOrg();
+  else if(state.view==='category') app.innerHTML = await viewCategory();
+  else if(state.view==='list') app.innerHTML = await viewList();
+  else if(state.view==='employee') app.innerHTML = await viewEmployee();
+  wireEvents();
+}
+
+function renderBreadcrumb(){
+  const bc = document.getElementById('breadcrumb');
+  const parts = [{label:'🏠 Organisation', view:'org'}];
+  const cat = liveOrgData?.categories?.find(c=>c.key===state.categoryKey);
+  if(cat && (state.view==='category'||state.view==='list'||state.view==='employee')) parts.push({label:cat.icon+' '+cat.name, view:'category'});
+  if(state.status && (state.view==='list'||state.view==='employee')) parts.push({label:capitalize(state.status), view:'list'});
+  if(state.view==='employee'){ parts.push({label:'Employee Profile', view:'employee'}); }
+  
+  bc.innerHTML = parts.map((p,i)=>{
+    const isLast = i===parts.length-1;
+    return (i>0?'<span class="crumb-sep">›</span>':'') +
+      `<span class="crumb ${isLast?'current':'clickable'}" data-nav="${i}">${p.label}</span>`;
+  }).join('');
+  
+  bc.querySelectorAll('.crumb.clickable').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const i = +el.dataset.nav;
+      const target = parts[i].view;
+      if(target==='org') nav({view:'org', categoryKey:null, status:null, employeeId:null});
+      else if(target==='category') nav({view:'category', status:null, employeeId:null});
+      else if(target==='list') nav({view:'list', employeeId:null});
+    });
+  });
+}
+function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function viewOrg(){
+  const org = liveOrgData || { overall_score: 71.4, risk_band: 'Moderate Risk', risk_color: 'amber', total_employees: 742, categories: [] };
+  const circumference = 2*Math.PI*72;
+  const offset = circumference * (1 - org.overall_score/100);
+  const colorVar = org.risk_color === 'green' ? 'var(--green)' : org.risk_color === 'amber' ? 'var(--amber)' : 'var(--red)';
+
+  return `
+  <div class="section-label">Organisation Health Score</div>
+  <div class="card">
+    <div class="card-title">Where does Horizon Finance stand?</div>
+    <div class="card-sub">Composite score across ${org.categories.length} clinical parameters for ${org.total_employees} employees assessed. Click any category below to drill into Normal / Borderline / Abnormal, then into individual employees.</div>
+    <div class="gauge-wrap">
+      <div class="gauge">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="72" fill="none" stroke="var(--surface-3)" stroke-width="14"/>
+          <circle cx="85" cy="85" r="72" fill="none" stroke="${colorVar}"
+            stroke-width="14" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-score" style="color:${colorVar}">${org.overall_score}</div>
+          <div class="gauge-label">out of 100</div>
+          <div class="gauge-band" style="background:var(--${org.risk_color}-bg);color:var(--${org.risk_color});">${org.risk_band}</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:260px;">
+        <div class="legend" style="margin-bottom:14px;">
+          <div class="legend-item"><div class="legend-swatch" style="background:var(--green);"></div>Normal</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:#f59e0b;"></div>Borderline</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:var(--red);"></div>Abnormal</div>
+        </div>
+        ${org.categories.map(c=>`
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="font-weight:600;">${c.icon} ${c.name}</span>
+              <span style="color:var(--ink-3);">${c.score} / 100</span>
+            </div>
+            <div class="stacked-bar">
+              <div class="seg" style="flex:${c.normal_pct};background:var(--green);"></div>
+              <div class="seg" style="flex:${c.borderline_pct};background:#f59e0b;"></div>
+              <div class="seg" style="flex:${c.abnormal_pct};background:var(--red);"></div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Health Parameters — click a category to drill in</div>
+  <div class="cat-grid">
+    ${org.categories.map(c=>`
+      <button class="cat-card" data-open-cat="${c.key}">
+        <span class="cat-arrow">→</span>
+        <div class="cat-card-top">
+          <span class="cat-icon">${c.icon}</span>
+          <span class="cat-score" style="color:${scoreColor(c.score)}">${c.score}</span>
+        </div>
+        <div class="cat-name">${c.name}</div>
+        <div class="cat-weight">${c.weight}% of org score · ${c.marker}</div>
+        <div class="stacked-bar">
+          <div class="seg" style="flex:${c.normal_pct};background:var(--green);"></div>
+          <div class="seg" style="flex:${c.borderline_pct};background:#f59e0b;"></div>
+          <div class="seg" style="flex:${c.abnormal_pct};background:var(--red);"></div>
+        </div>
+        <div class="seg-legend"><span>${c.normal_count} normal</span><span>${c.abnormal_count} abnormal</span></div>
+      </button>`).join('')}
+  </div>`;
+}
+
+function scoreColor(s){ return s>=85?'var(--green)':s>=70?'var(--amber)':'var(--red)'; }
+
+async function viewCategory(){
+  const res = await fetch(`/api/v1/dashboard/categories/${state.categoryKey}`);
+  const c = res.ok ? await res.json() : {};
+  return `
+  <button class="btn" data-back="org" style="margin-bottom:16px;">← Back to organisation</button>
+  <div class="section-label">${c.icon} ${c.name} — ${c.marker}</div>
+  <div class="card">
+    <div class="card-title">${c.name} breakdown across ${c.total_assessed} employees assessed</div>
+    <div class="card-sub">Click a tile below to see the filtered employee list for that result.</div>
+    <div class="status-grid">
+      <button class="status-card normal" data-open-status="normal">
+        <div class="status-card-label">Normal</div>
+        <div class="status-card-count">${c.counts?.normal || 0}</div>
+        <div class="status-card-pct">${c.percentages?.normal || 0}% of assessed</div>
+        <div class="status-card-cta">View employee list →</div>
+      </button>
+      <button class="status-card borderline" data-open-status="borderline">
+        <div class="status-card-label">Borderline</div>
+        <div class="status-card-count">${c.counts?.borderline || 0}</div>
+        <div class="status-card-pct">${c.percentages?.borderline || 0}% of assessed</div>
+        <div class="status-card-cta">View employee list →</div>
+      </button>
+      <button class="status-card abnormal" data-open-status="abnormal">
+        <div class="status-card-label">Abnormal</div>
+        <div class="status-card-count">${c.counts?.abnormal || 0}</div>
+        <div class="status-card-pct">${c.percentages?.abnormal || 0}% of assessed</div>
+        <div class="status-card-cta">View employee list →</div>
+      </button>
+    </div>
+  </div>`;
+}
+
+async function viewList(){
+  const url = `/api/v1/dashboard/employees?category=${state.categoryKey}&status=${state.status}&search=${encodeURIComponent(state.listSearch||'')}`;
+  const res = await fetch(url);
+  const list = res.ok ? await res.json() : [];
+
+  return `
+  <button class="btn" data-back="category" style="margin-bottom:16px;">← Back to category</button>
+  <div class="section-label">Filtered Roster · <span class="badge ${state.status}">${state.status}</span></div>
+  <div class="card">
+    <div class="table-toolbar">
+      <div class="result-count">${list.length} employees found</div>
+      <input class="mini-search" id="listSearch" placeholder="Filter by name, ID, or department…" value="${state.listSearch||''}">
+    </div>
+    ${list.length===0 ? `<div class="empty-state">No employees match that search.</div>` : `
+    <table class="emp-table">
+      <thead><tr><th>Employee</th><th>Department</th><th>Age</th><th>Gender</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        ${list.map(e=>`
+          <tr class="emp-row" data-open-emp="${e.employee_code}">
+            <td><div class="emp-name">${e.name}</div><div class="emp-id">${e.employee_code}</div></td>
+            <td>${e.department}</td>
+            <td>${e.age}</td>
+            <td>${e.gender}</td>
+            <td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${e.marker_value} ${e.marker_unit}</td>
+            <td class="chev">›</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`}
+  </div>`;
+}
+
+async function viewEmployee(){
+  const res = await fetch(`/api/v1/dashboard/employees/${state.employeeId}`);
+  const e = res.ok ? await res.json() : {};
+  const initials = (e.name||'E').split(' ').map(p=>p[0]).join('');
+
+  return `
+  <button class="btn" data-back="list" style="margin-bottom:16px;">← Back to list</button>
+  <div class="card">
+    <div class="emp-header">
+      <div class="emp-header-info">
+        <div class="emp-avatar">${initials}</div>
+        <div>
+          <div class="emp-header-name">${e.name}</div>
+          <div class="emp-header-meta">${e.employee_code} · ${e.department}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="emp-meta-chip">${e.age} yrs</span>
+        <span class="emp-meta-chip">${e.gender==='M'?'Male':'Female'}</span>
+        <span class="emp-meta-chip">${e.abnormal_count||0} abnormal · ${e.borderline_count||0} borderline</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Parameter results</div>
+    <div class="card-sub">Extracted values for ${e.name}.</div>
+    <div class="param-grid">
+      ${(e.parameters||[]).map(r=>`
+        <div class="param-tile ${r.status}">
+          <div class="param-tile-top"><div class="param-tile-name">${r.icon} ${r.marker_name}</div><span class="badge ${r.status}">${r.status}</span></div>
+          <div class="param-tile-val">${r.value}</div>
+          <div class="param-tile-unit">${r.unit} · ref: ${r.reference_range}</div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Suggested follow-up</div>
+    ${(e.recommendations||[]).map(rc=>`<div class="rec-box ${rc.severity}">${rc.text}</div>`).join('')}
+  </div>`;
+}
+
+function wireEvents(){
+  document.querySelectorAll('[data-open-cat]').forEach(el=>{
+    el.addEventListener('click', ()=> nav({view:'category', categoryKey:el.dataset.openCat, status:null, employeeId:null}));
+  });
+  document.querySelectorAll('[data-open-status]').forEach(el=>{
+    el.addEventListener('click', ()=> nav({view:'list', status:el.dataset.openStatus, employeeId:null, listSearch:''}));
+  });
+  document.querySelectorAll('[data-open-emp]').forEach(el=>{
+    el.addEventListener('click', ()=> nav({view:'employee', employeeId:el.dataset.openEmp}));
+  });
+  document.querySelectorAll('[data-back]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const b = el.dataset.back;
+      if(b==='org') nav({view:'org', categoryKey:null, status:null, employeeId:null});
+      if(b==='category') nav({view:'category', status:null, employeeId:null});
+      if(b==='list') nav({view:'list', employeeId:null});
+    });
+  });
+  const listSearch = document.getElementById('listSearch');
+  if(listSearch){
+    listSearch.addEventListener('input', e=>{
+      state.listSearch = e.target.value;
+      render();
+      const s = document.getElementById('listSearch');
+      if(s){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+    });
+  }
+}
+
+/* GLOBAL SEARCH */
+const gSearch = document.getElementById('globalSearch');
+const gResults = document.getElementById('globalSearchResults');
+gSearch.addEventListener('input', async ()=>{
+  const q = gSearch.value.trim();
+  if(!q){ gResults.classList.remove('show'); gResults.innerHTML=''; return; }
+  const res = await fetch(`/api/v1/dashboard/employees?search=${encodeURIComponent(q)}&limit=8`);
+  const matches = res.ok ? await res.json() : [];
+  
+  gResults.innerHTML = matches.length ? matches.map(e=>`
+    <div class="search-result-row" data-goto="${e.employee_code}">
+      <div><div class="search-result-name">${e.name}</div><div class="search-result-meta">${e.employee_code} · ${e.department}</div></div>
+      <span class="chev">›</span>
+    </div>`).join('') : `<div class="search-empty">No employees found.</div>`;
+  gResults.classList.add('show');
+  gResults.querySelectorAll('[data-goto]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      gSearch.value=''; gResults.classList.remove('show');
+      nav({view:'employee', employeeId:el.dataset.goto, categoryKey:null, status:null});
+    });
+  });
+});
+
+/* UPLOAD HANDLER */
+document.getElementById('pdfUploadInput').addEventListener('change', async (e)=>{
+  const files = e.target.files;
+  if (!files || files.length === 0) return;
+
+  const formData = new FormData();
+  for (let f of files) formData.append('files', f);
+
+  const progCard = document.getElementById('progressCard');
+  const progText = document.getElementById('progressText');
+  const progPercent = document.getElementById('progressPercent');
+  const barFill = document.getElementById('progressBarFill');
+  progCard.classList.add('show');
+  progText.innerText = `Uploading ${files.length} report(s)...`;
+
+  try {
+    const res = await fetch('/api/v1/batches/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    const batchId = data.batch_id;
+
+    // Poll status
+    const interval = setInterval(async ()=>{
+      const pollRes = await fetch(`/api/v1/batches/${batchId}/status`);
+      if (pollRes.ok) {
+        const statusData = await pollRes.json();
+        barFill.style.width = statusData.progress_percent + '%';
+        progPercent.innerText = statusData.progress_percent + '%';
+        progText.innerText = `Processing: ${statusData.processed}/${statusData.total} reports done`;
+
+        if (statusData.status === 'COMPLETED' || (statusData.processed + statusData.failed >= statusData.total)) {
+          clearInterval(interval);
+          progText.innerText = `Finished! ${statusData.processed} reports extracted.`;
+          await fetchOrgScore();
+          render();
+          setTimeout(()=> progCard.classList.remove('show'), 5000);
+        }
+      }
+    }, 2000);
+
+  } catch (err) {
+    alert('Upload failed: ' + err);
+    progCard.classList.remove('show');
+  }
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Horizon Finance — Employee Health Insights Report | Powered by ekincare</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0d1117; --ink-2:#374151; --ink-3:#6b7280; --ink-4:#9ca3af;
+  --surface:#ffffff; --surface-2:#f9fafb; --surface-3:#f3f4f6;
+  --border:#e5e7eb; --border-strong:#d1d5db;
+  --brand:#1a3a5c; --brand-mid:#2563eb; --brand-light:#dbeafe;
+  --teal:#0d9488; --teal-bg:#f0fdfa; --teal-border:#99f6e4;
+  --green:#16a34a; --green-bg:#f0fdf4; --green-border:#bbf7d0;
+  --amber:#d97706; --amber-bg:#fffbeb; --amber-border:#fde68a;
+  --red:#dc2626; --red-bg:#fef2f2; --red-border:#fecaca;
+  --purple:#7c3aed; --purple-bg:#f5f3ff; --purple-border:#ddd6fe;
+  --r:8px; --r-lg:14px; --r-xl:20px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:var(--ink);font-size:14px;line-height:1.6;}
+.page{max-width:1100px;margin:0 auto;padding:28px 20px 60px;position:relative;z-index:1;}
+
+/* COVER */
+.cover{background:linear-gradient(145deg,#0d1e35 0%,#1a3a5c 55%,#0f3460 100%);
+  border-radius:var(--r-xl);padding:52px 56px;margin-bottom:28px;
+  position:relative;overflow:hidden;color:white;}
+.cover::before{content:'';position:absolute;top:-60px;right:-60px;width:380px;height:380px;
+  border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.35) 0%,transparent 70%);}
+.cover::after{content:'';position:absolute;bottom:-40px;left:200px;width:240px;height:240px;
+  border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.22) 0%,transparent 70%);}
+.cover-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:10px;}
+.cover-title{font-family:'DM Serif Display',serif;font-size:42px;line-height:1.1;margin-bottom:8px;}
+.cover-title em{font-style:italic;color:#60a5fa;}
+.cover-sub{font-size:15px;opacity:.75;margin-bottom:32px;max-width:560px;}
+.cover-meta{display:flex;gap:28px;flex-wrap:wrap;}
+.cover-meta-item{font-size:12px;opacity:.6;}
+.cover-meta-item strong{display:block;font-size:18px;font-weight:700;opacity:1;color:white;letter-spacing:-.3px;}
+.cover-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;
+  font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-top:24px;}
+.sample-ribbon{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;
+  background:rgba(220,38,38,.25);border:1px solid rgba(220,38,38,.5);border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:12px;color:#fca5a5;}
+
+/* LAYOUT */
+.section-label{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.card{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);padding:24px 26px;margin-bottom:18px;}
+.card-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--brand);margin-bottom:4px;}
+.card-sub{font-size:12px;color:var(--ink-3);margin-bottom:18px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+
+/* KPI */
+.kpi{border-radius:var(--r);padding:18px 20px;border:1px solid;}
+.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);margin-bottom:8px;}
+.kpi-value{font-family:'DM Serif Display',serif;font-size:30px;line-height:1;}
+.kpi-sub{font-size:11px;color:var(--ink-3);margin-top:5px;}
+.kpi.green{background:var(--green-bg);border-color:var(--green-border);}
+.kpi.amber{background:var(--amber-bg);border-color:var(--amber-border);}
+.kpi.red{background:var(--red-bg);border-color:var(--red-border);}
+.kpi.blue{background:var(--brand-light);border-color:#93c5fd;}
+.kpi.teal{background:var(--teal-bg);border-color:var(--teal-border);}
+.kpi.purple{background:var(--purple-bg);border-color:var(--purple-border);}
+.kpi.gray{background:var(--surface-2);border-color:var(--border);}
+
+/* SCORES */
+.score-big{font-family:'DM Serif Display',serif;font-size:62px;line-height:1;margin:12px 0 4px;}
+.score-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-3);}
+.weight-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;
+  font-size:10px;font-weight:700;background:var(--brand-light);color:var(--brand-mid);}
+
+/* BARS */
+.stacked-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:1px;}
+.param-pct{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;}
+.param-pct.bad{color:var(--red);} .param-pct.mid{color:var(--amber);} .param-pct.good{color:var(--green);}
+
+/* BENCHMARK */
+.bm-row{display:grid;grid-template-columns:150px 1fr 80px 80px 80px;gap:8px;
+  align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.bm-row:last-child{border-bottom:none;}
+.bm-val{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;text-align:center;}
+.bm-better{color:var(--green);font-weight:700;} .bm-worse{color:var(--red);font-weight:700;}
+
+/* TABLES */
+.insight-table{width:100%;border-collapse:collapse;font-size:12px;}
+.insight-table th{background:var(--brand);color:white;font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.5px;padding:9px 12px;text-align:left;}
+.insight-table th:not(:first-child){text-align:right;}
+.insight-table td{padding:9px 12px;border-bottom:1px solid var(--surface-3);vertical-align:middle;}
+.insight-table td:not(:first-child){text-align:right;font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.insight-table tr:last-child td{border-bottom:none;font-weight:700;background:var(--surface-2);}
+.insight-table tr:hover td{background:var(--surface-2);}
+
+/* ALERTS */
+.alert{display:flex;gap:12px;padding:14px 16px;border-radius:var(--r);border:1px solid;margin-bottom:10px;}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.alert-body{flex:1;}
+.alert-title{font-size:13px;font-weight:700;margin-bottom:3px;}
+.alert-text{font-size:12px;color:var(--ink-2);line-height:1.55;}
+.alert.red{background:var(--red-bg);border-color:var(--red-border);}
+.alert.amber{background:var(--amber-bg);border-color:var(--amber-border);}
+.alert.green{background:var(--green-bg);border-color:var(--green-border);}
+.alert.blue{background:var(--brand-light);border-color:#93c5fd;}
+.alert.teal{background:var(--teal-bg);border-color:var(--teal-border);}
+.alert.purple{background:var(--purple-bg);border-color:var(--purple-border);}
+
+/* REC CARDS */
+.rec-card{border-radius:var(--r);border:1px solid var(--border);overflow:hidden;margin-bottom:12px;}
+.rec-card-head{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+.rec-card-body{padding:12px 16px;border-top:1px solid var(--border);background:var(--surface-2);
+  font-size:12px;color:var(--ink-2);line-height:1.6;}
+.rec-priority{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;}
+.rec-priority.p1{background:var(--red-bg);color:var(--red);}
+.rec-priority.p2{background:var(--amber-bg);color:var(--amber);}
+.rec-priority.p3{background:var(--green-bg);color:var(--green);}
+.rec-title{font-size:13px;font-weight:700;color:var(--ink);}
+.rec-label{font-size:11px;color:var(--ink-3);}
+
+/* SUBTEST */
+.subtest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px;}
+.subtest-card{border-radius:var(--r);border:1px solid var(--border);padding:12px 14px;background:var(--surface-2);}
+.subtest-name{font-size:11px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.subtest-abn{font-family:'DM Serif Display',serif;font-size:22px;}
+.subtest-abn.hi{color:var(--red);} .subtest-abn.mid{color:var(--amber);} .subtest-abn.lo{color:var(--green);}
+.subtest-bl{font-size:11px;color:var(--ink-3);margin-top:2px;}
+
+.legend{display:flex;gap:16px;font-size:11px;margin-bottom:14px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:5px;color:var(--ink-2);}
+.legend-swatch{width:12px;height:12px;border-radius:2px;}
+.divider{border:none;border-top:1px solid var(--border);margin:8px 0 22px;}
+.report-footer{text-align:center;padding:32px 0 12px;font-size:11px;color:var(--ink-4);}
+.report-footer strong{color:var(--ink-3);}
+
+/* ── WATERMARKS ─────────────────────────────────── */
+/* Fixed corner badge */
+.wm-badge{
+  position:fixed;bottom:20px;right:24px;z-index:999;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(26,58,92,0.92);color:white;
+  padding:7px 14px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);
+  backdrop-filter:blur(4px);
+  font-family:'DM Sans',sans-serif;
+}
+.wm-badge .dot{width:6px;height:6px;border-radius:50%;background:#0d9488;display:inline-block;}
+
+/* Diagonal page watermark */
+.wm-diagonal{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-35deg);
+  font-size:72px;font-weight:900;
+  color:rgba(26,58,92,0.04);
+  white-space:nowrap;pointer-events:none;
+  z-index:0;font-family:'DM Sans',sans-serif;
+  letter-spacing:8px;user-select:none;
+}
+
+/* LEGAL DISCLAIMER */
+.legal-disclaimer{
+  background:linear-gradient(135deg,#0d1e35,#1a3a5c);
+  border-radius:var(--r-lg);padding:28px 32px;margin-bottom:20px;
+  border:1px solid #2d4a6e;
+  position:relative;overflow:hidden;
+}
+.legal-disclaimer::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.15) 0%,transparent 70%);
+}
+.legal-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.legal-header-icon{font-size:22px;flex-shrink:0;}
+.legal-header-title{font-family:'DM Serif Display',serif;font-size:16px;color:white;margin-bottom:2px;}
+.legal-header-sub{font-size:11px;color:#93c5fd;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.legal-body{font-size:11.5px;color:#cbd5e1;line-height:1.75;}
+.legal-body strong{color:white;}
+.legal-body .legal-clause{
+  display:flex;gap:10px;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.legal-body .legal-clause:last-child{border-bottom:none;}
+.legal-clause-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  color:#60a5fa;flex-shrink:0;margin-top:2px;}
+.legal-footer-line{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font-size:10.5px;color:#64748b;
+}
+.legal-footer-line span{color:#94a3b8;}
+.legal-copy-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:3px 10px;font-size:10px;font-weight:700;
+  color:#93c5fd;letter-spacing:.4px;
+}
+
+/* SAMPLE banner */
+.sample-banner{
+  background:linear-gradient(90deg,#fef2f2,#fff7ed);
+  border:1px solid #fecaca;border-radius:var(--r);
+  padding:10px 16px;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+  font-size:12px;color:#7f1d1d;
+}
+
+@media print{body{background:white;}.page{padding:0;}.cover{border-radius:0;}.wm-badge{display:none;}}
+@media(max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr;}.cover{padding:30px 24px;}.cover-title{font-size:30px;}.bm-row{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- Diagonal watermark -->
+<div class="wm-diagonal">ekincare</div>
+
+<!-- Fixed corner watermark -->
+<div class="wm-badge">
+  <span>📊</span>
+  <span class="dot"></span>
+  <span>ekincare Health Intelligence</span>
+<!-- Action bar -->
+<div style="max-width:1100px;margin:20px auto 10px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;">
+  <a href="/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:18px;border:1px solid #d1d5db;background:white;font-size:12.5px;font-weight:700;color:#1a3a5c;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:all .15s;">
+    <span>← Back to Live Dashboard</span>
+  </a>
+  <button onclick="window.print()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:18px;border:none;background:#1a3a5c;font-size:12.5px;font-weight:700;color:white;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:all .15s;">
+    <span>🖨️ Print / Save Executive PDF</span>
+  </button>
+</div>
+
+<div class="page">
+
+<!-- SAMPLE DISCLAIMER BANNER -->
+<div class="sample-banner">
+  <span style="font-size:16px;">⚠️</span>
+  <div><strong>SAMPLE REPORT — FOR DEMONSTRATION PURPOSES ONLY.</strong> Company name, employee data, and all health metrics are fictitious and used solely to illustrate ekincare's reporting capability. Actual reports are generated from your organisation's real AHC data.</div>
+</div>
+
+<!-- LEGAL DISCLAIMER -->
+<div class="legal-disclaimer">
+  <div class="legal-header">
+    <span class="legal-header-icon">⚖️</span>
+    <div>
+      <div class="legal-header-title">Legal Notice &amp; Confidentiality Agreement</div>
+      <div class="legal-header-sub">© 2026 ekincare — All Rights Reserved</div>
+    </div>
+  </div>
+  <div class="legal-body">
+    <div class="legal-clause">
+      <span class="legal-clause-num">01</span>
+      <span><strong>Proprietary &amp; Confidential.</strong> This document, including its format, design, methodology, scoring framework, visual layout, and all content contained herein, is the exclusive intellectual property of <strong>ekincare</strong> It is protected under applicable Indian and international copyright, trade secret, and intellectual property laws.</span>
+    </div>
+    <div class="legal-clause">
+      <span class="legal-clause-num">02</span>
+      <span><strong>Restricted Distribution.</strong> This report is shared solely for evaluation purposes with the intended recipient. It may <strong>not be forwarded, distributed, reproduced, published, uploaded, posted, transmitted, or shared</strong> — in whole or in part — with any third party, including vendors, competitors, consultants, or other organisations, without the prior written consent of ekincare.</span>
+    </div>
+    <div class="legal-clause">
+      <span class="legal-clause-num">03</span>
+      <span><strong>No Replication Permitted.</strong> The recipient may <strong>not replicate, reverse-engineer, adapt, imitate, or create derivative works</strong> based on this report's format, structure, scoring methodology, design system, or any component thereof — whether for internal use or for distribution to any third party.</span>
+    </div>
+    <div class="legal-clause">
+      <span class="legal-clause-num">04</span>
+      <span><strong>No Competitive Use.</strong> This document may not be used, directly or indirectly, to develop, benchmark, or inform any competing product, service, or reporting capability. Any such use constitutes a breach of confidentiality and may attract legal action.</span>
+    </div>
+    <div class="legal-clause">
+      <span class="legal-clause-num">05</span>
+      <span><strong>Sample Nature of Data.</strong> All employee names, health metrics, company identifiers, and statistical data in this document are entirely fictitious and created solely for demonstration purposes. Any resemblance to real individuals, organisations, or health outcomes is coincidental.</span>
+    </div>
+    <div class="legal-clause">
+      <span class="legal-clause-num">06</span>
+      <span><strong>Breach &amp; Remedies.</strong> Unauthorised use, reproduction, or distribution of this document will be considered a material breach and may result in civil and/or criminal liability under the Information Technology Act 2000, Copyright Act 1957, and other applicable laws. ekincare reserves the right to seek injunctive relief and damages.</span>
+    </div>
+  </div>
+  <div class="legal-footer-line">
+    <span>For licensing or authorised use enquiries: <strong style="color:#93c5fd;">legal.team@ekincare.com</strong></span>
+    <span class="legal-copy-badge">© ekincare 2026 · Confidential</span>
+  </div>
+</div>
+
+<!-- ══════════════════════ COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Confidential · For HR &amp; Leadership Use Only</div>
+  <div class="cover-title">Horizon Finance <em>Employee</em><br>Health Insights Report</div>
+  <div class="cover-sub">Annual Health Check analysis for Horizon Finance Pvt. Ltd. — April 2025 to March 2026</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>742</strong>Total Lives Assessed</div>
+    <div class="cover-meta-item"><strong>589</strong>Male Employees</div>
+    <div class="cover-meta-item"><strong>153</strong>Female Employees</div>
+    <div class="cover-meta-item"><strong>6</strong>Health Parameters</div>
+    <div class="cover-meta-item"><strong>June 2026</strong>Report Date</div>
+  </div>
+  <div class="cover-badge">📊 Powered by ekincare Health Intelligence</div>
+  <div class="sample-ribbon">🔴 Sample / Demo Report</div>
+</div>
+
+<!-- ══════════════════════ SECTION 1: ORG SCORE -->
+<div class="section-label">01 — Overall Organisation Health Score</div>
+
+<div class="card">
+  <div class="card-title">Where does Horizon Finance stand?</div>
+  <div class="card-sub">A composite health score (0–100) computed from 6 clinical parameters, weighted by disease burden and cardiovascular risk. Reflects the proportion of employees with normal, borderline, and abnormal results across all tested parameters.</div>
+
+  <div style="border:1px solid #dbeafe;border-radius:12px;padding:24px;background:linear-gradient(135deg,#f0f7ff,#fff);margin-bottom:20px;">
+    <div style="display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap;">
+      <div style="text-align:center;min-width:170px;">
+        <div class="score-label">ORGANISATION HEALTH SCORE</div>
+        <div class="score-big" style="color:#d97706;">71.4</div>
+        <div style="font-size:12px;color:#64748b;">out of 100</div>
+        <div style="font-size:13px;font-weight:600;color:#d97706;margin-top:6px;">🟡 Moderate Risk — Targeted Intervention Needed</div>
+      </div>
+      <div style="flex:1;min-width:240px;padding-top:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+          <span style="color:#64748b;">vs BFSI Industry Benchmark</span>
+          <span style="color:#dc2626;font-weight:700;font-family:'JetBrains Mono',monospace;">−7.1 pts below</span>
+        </div>
+        <div style="background:#e2e8f0;border-radius:4px;height:8px;margin-bottom:6px;">
+          <div style="background:#2563eb;height:8px;border-radius:4px;width:71.4%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;">
+          <span>Horizon Finance: 71.4</span><span>BFSI Avg: 78.5</span>
+        </div>
+        <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div style="background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--green);margin-bottom:4px;">Strongest</div>
+            <div style="font-size:13px;font-weight:700;">🫘 Kidney</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--green);">93.2</div>
+          </div>
+          <div style="background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--amber);margin-bottom:4px;">Moderate</div>
+            <div style="font-size:13px;font-weight:700;">🩸 Diabetes</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--amber);">72.8</div>
+          </div>
+          <div style="background:var(--red-bg);border:1px solid var(--red-border);border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:4px;">Critical</div>
+            <div style="font-size:13px;font-weight:700;">❤️ Lipids</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--red);">41.8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Component score bars -->
+  <div style="background:var(--surface-2);border-radius:10px;padding:18px;border:1px solid var(--border);">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);margin-bottom:14px;">COMPONENT SCORES — Weighted Contribution</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;">
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12.5px;font-weight:600;">❤️ Lipids <span style="font-size:10px;font-weight:400;color:var(--ink-3);">— 25%</span></span>
+          <span class="param-pct bad">Score: 41.8</span>
+        </div>
+        <div class="stacked-bar">
+          <div style="flex:48.2;background:var(--green);border-radius:4px 0 0 4px;"></div>
+          <div style="flex:11.4;background:#f59e0b;"></div>
+          <div style="flex:40.4;background:var(--red);border-radius:0 4px 4px 0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:3px;">
+          <span style="color:var(--green);">48.2% normal</span><span style="color:#d97706;">11.4% borderline</span><span style="color:var(--red);">40.4% abnormal</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12.5px;font-weight:600;">🩸 Diabetes <span style="font-size:10px;font-weight:400;color:var(--ink-3);">— 25%</span></span>
+          <span class="param-pct mid">Score: 72.8</span>
+        </div>
+        <div class="stacked-bar">
+          <div style="flex:71.6;background:var(--green);border-radius:4px 0 0 4px;"></div>
+          <div style="flex:14.8;background:#f59e0b;"></div>
+          <div style="flex:13.6;background:var(--red);border-radius:0 4px 4px 0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:3px;">
+          <span style="color:var(--green);">71.6%</span><span style="color:#d97706;">14.8% borderline</span><span style="color:var(--red);">13.6%</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12.5px;font-weight:600;">🫁 Liver <span style="font-size:10px;font-weight:400;color:var(--ink-3);">— 15%</span></span>
+          <span class="param-pct mid">Score: 79.4</span>
+        </div>
+        <div class="stacked-bar">
+          <div style="flex:86.2;background:var(--green);border-radius:4px 0 0 4px;"></div>
+          <div style="flex:1.8;background:#f59e0b;"></div>
+          <div style="flex:12.0;background:var(--red);border-radius:0 4px 4px 0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:3px;">
+          <span style="color:var(--green);">86.2%</span><span style="color:#d97706;">1.8%</span><span style="color:var(--red);">12.0%</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12.5px;font-weight:600;">🫘 Kidney <span style="font-size:10px;font-weight:400;color:var(--ink-3);">— 15%</span></span>
+          <span class="param-pct good">Score: 93.2</span>
+        </div>
+        <div class="stacked-bar">
+          <div style="flex:93.8;background:var(--green);border-radius:4px 0 0 4px;"></div>
+          <div style="flex:3.4;background:#f59e0b;"></div>
+          <div style="flex:2.8;background:var(--red);border-radius:0 4px 4px 0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:3px;">
+          <span style="color:var(--green);">93.8%</span><span style="color:#d97706;">3.4%</span><span style="color:var(--red);">2.8%</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12.5px;font-weight:600;">🩺 Hemoglobin <span style="font-size:10px;font-weight:400;color:var(--ink-3);">— 10%</span></span>
+          <span class="param-pct good">Score: 84.6</span>
+        </div>
+        <div class="stacked-bar">
+          <div style="flex:81.4;background:var(--green);border-radius:4px 0 0 4px;"></div>
+          <div style="flex:13.2;background:#f59e0b;"></div>
+          <div style="flex:5.4;background:var(--red);border-radius:0 4px 4px 0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:3px;">
+          <span style="color:var(--green);">81.4%</span><span style="color:#d97706;">13.2%</span><span style="color:var(--red);">5.4%</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12.5px;font-weight:600;">🦋 Thyroid <span style="font-size:10px;font-weight:400;color:var(--ink-3);">— 10%</span></span>
+          <span class="param-pct good">Score: 88.7</span>
+        </div>
+        <div class="stacked-bar">
+          <div style="flex:91.2;background:var(--green);border-radius:4px 0 0 4px;"></div>
+          <div style="flex:2.6;background:#f59e0b;"></div>
+          <div style="flex:6.2;background:var(--red);border-radius:0 4px 4px 0;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:3px;">
+          <span style="color:var(--green);">91.2%</span><span style="color:#d97706;">2.6%</span><span style="color:var(--red);">6.2%</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="legend" style="margin-top:14px;margin-bottom:0;">
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--green);"></div>Normal</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#f59e0b;"></div>Borderline</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:var(--red);"></div>Abnormal</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 2: DEEP DIVE -->
+<div class="section-label">02 — Parameter Deep Dive</div>
+
+<div class="card">
+  <div class="card-title">Clinical Detail by Health Parameter</div>
+  <div class="card-sub">Each parameter shows normal / borderline / abnormal distribution with gender breakdown and contextual clinical commentary.</div>
+
+  <div class="g2">
+
+    <div style="padding:16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-size:13px;font-weight:700;">❤️ Lipids</div><div style="font-size:11px;color:var(--ink-3);">HDL · LDL · Triglycerides</div></div>
+        <div style="text-align:right;"><div class="weight-chip">Weight: 25%</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--red);margin-top:4px;">41.8<span style="font-size:13px;color:var(--ink-3);">/100</span></div></div>
+      </div>
+      <div class="stacked-bar" style="margin-bottom:8px;">
+        <div style="flex:48.2;background:var(--green);border-radius:4px 0 0 4px;"></div>
+        <div style="flex:11.4;background:#f59e0b;"></div>
+        <div style="flex:40.4;background:var(--red);border-radius:0 4px 4px 0;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;">
+        <span style="color:var(--green);">48.2%</span><span style="color:#d97706;">11.4%</span><span style="color:var(--red);">40.4%</span>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--red-bg);border-radius:6px;border:1px solid var(--red-border);font-size:11.5px;color:#7f1d1d;">
+        🔴 <strong>MOST CRITICAL.</strong> 40.4% abnormal — highest burden in portfolio. LDL and Triglycerides are primary drivers. Rate peaks at 46.2% in the 36–45 cohort.
+      </div>
+      <div class="subtest-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="subtest-card"><div class="subtest-name">Male</div><div class="subtest-abn hi">43.8%</div><div class="subtest-bl">abnormal</div></div>
+        <div class="subtest-card"><div class="subtest-name">Female</div><div class="subtest-abn mid">28.1%</div><div class="subtest-bl">abnormal</div></div>
+      </div>
+    </div>
+
+    <div style="padding:16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-size:13px;font-weight:700;">🩸 Diabetes</div><div style="font-size:11px;color:var(--ink-3);">FBS · HbA1c</div></div>
+        <div style="text-align:right;"><div class="weight-chip">Weight: 25%</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:#d97706;margin-top:4px;">72.8<span style="font-size:13px;color:var(--ink-3);">/100</span></div></div>
+      </div>
+      <div class="stacked-bar" style="margin-bottom:8px;">
+        <div style="flex:71.6;background:var(--green);border-radius:4px 0 0 4px;"></div>
+        <div style="flex:14.8;background:#f59e0b;"></div>
+        <div style="flex:13.6;background:var(--red);border-radius:0 4px 4px 0;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;">
+        <span style="color:var(--green);">71.6%</span><span style="color:#d97706;">14.8%</span><span style="color:var(--red);">13.6%</span>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--amber-bg);border-radius:6px;border:1px solid var(--amber-border);font-size:11.5px;color:#78350f;">
+        ⚠️ <strong>14.8% borderline (pre-diabetic)</strong> — ~110 employees at conversion risk. 45+ cohort shows 31.4% abnormal.
+      </div>
+      <div class="subtest-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="subtest-card"><div class="subtest-name">Male</div><div class="subtest-abn hi">15.8%</div><div class="subtest-bl">abnormal</div></div>
+        <div class="subtest-card"><div class="subtest-name">Female</div><div class="subtest-abn lo">6.5%</div><div class="subtest-bl">abnormal</div></div>
+      </div>
+    </div>
+
+    <div style="padding:16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-size:13px;font-weight:700;">🫁 Liver</div><div style="font-size:11px;color:var(--ink-3);">ALT/SGPT · AST/SGOT</div></div>
+        <div style="text-align:right;"><div class="weight-chip">Weight: 15%</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:#d97706;margin-top:4px;">79.4<span style="font-size:13px;color:var(--ink-3);">/100</span></div></div>
+      </div>
+      <div class="stacked-bar" style="margin-bottom:8px;">
+        <div style="flex:86.2;background:var(--green);border-radius:4px 0 0 4px;"></div>
+        <div style="flex:1.8;background:#f59e0b;"></div>
+        <div style="flex:12.0;background:var(--red);border-radius:0 4px 4px 0;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;">
+        <span style="color:var(--green);">86.2%</span><span style="color:#d97706;">1.8%</span><span style="color:var(--red);">12.0%</span>
+      </div>
+      <div class="subtest-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="subtest-card"><div class="subtest-name">Male</div><div class="subtest-abn mid">13.6%</div><div class="subtest-bl">NAFLD risk</div></div>
+        <div class="subtest-card"><div class="subtest-name">Female</div><div class="subtest-abn lo">5.2%</div><div class="subtest-bl">abnormal</div></div>
+      </div>
+    </div>
+
+    <div style="padding:16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-size:13px;font-weight:700;">🫘 Kidney</div><div style="font-size:11px;color:var(--ink-3);">Creatinine</div></div>
+        <div style="text-align:right;"><div class="weight-chip">Weight: 15%</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--green);margin-top:4px;">93.2<span style="font-size:13px;color:var(--ink-3);">/100</span></div></div>
+      </div>
+      <div class="stacked-bar" style="margin-bottom:8px;">
+        <div style="flex:93.8;background:var(--green);border-radius:4px 0 0 4px;"></div>
+        <div style="flex:3.4;background:#f59e0b;"></div>
+        <div style="flex:2.8;background:var(--red);border-radius:0 4px 4px 0;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;">
+        <span style="color:var(--green);">93.8%</span><span style="color:#d97706;">3.4%</span><span style="color:var(--red);">2.8%</span>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--green-bg);border-radius:6px;border:1px solid var(--green-border);font-size:11.5px;color:#14532d;">
+        ✅ <strong>Strongest parameter.</strong> 93.8% normal — well above BFSI benchmark. Kidney health is a clear organisational strength.
+      </div>
+    </div>
+
+    <div style="padding:16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-size:13px;font-weight:700;">🩺 CBC — Hemoglobin</div><div style="font-size:11px;color:var(--ink-3);">Anaemia</div></div>
+        <div style="text-align:right;"><div class="weight-chip">Weight: 10%</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:#0d9488;margin-top:4px;">84.6<span style="font-size:13px;color:var(--ink-3);">/100</span></div></div>
+      </div>
+      <div class="stacked-bar" style="margin-bottom:8px;">
+        <div style="flex:81.4;background:var(--green);border-radius:4px 0 0 4px;"></div>
+        <div style="flex:13.2;background:#f59e0b;"></div>
+        <div style="flex:5.4;background:var(--red);border-radius:0 4px 4px 0;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;">
+        <span style="color:var(--green);">81.4%</span><span style="color:#d97706;">13.2%</span><span style="color:var(--red);">5.4%</span>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--amber-bg);border-radius:6px;border:1px solid var(--amber-border);font-size:11.5px;color:#78350f;">
+        ⚠️ <strong>Female anaemia flag.</strong> 14.4% abnormal + 26.8% borderline among females — combined 41.2% borderline/abnormal. Iron deficiency anaemia pattern.
+      </div>
+      <div class="subtest-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="subtest-card"><div class="subtest-name">Female</div><div class="subtest-abn hi">14.4%</div><div class="subtest-bl">26.8% borderline</div></div>
+        <div class="subtest-card"><div class="subtest-name">Male</div><div class="subtest-abn lo">2.0%</div><div class="subtest-bl">9.4% borderline</div></div>
+      </div>
+    </div>
+
+    <div style="padding:16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-size:13px;font-weight:700;">🦋 Thyroid</div><div style="font-size:11px;color:var(--ink-3);">T3 · T4 · TSH</div></div>
+        <div style="text-align:right;"><div class="weight-chip">Weight: 10%</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--green);margin-top:4px;">88.7<span style="font-size:13px;color:var(--ink-3);">/100</span></div></div>
+      </div>
+      <div class="stacked-bar" style="margin-bottom:8px;">
+        <div style="flex:91.2;background:var(--green);border-radius:4px 0 0 4px;"></div>
+        <div style="flex:2.6;background:#f59e0b;"></div>
+        <div style="flex:6.2;background:var(--red);border-radius:0 4px 4px 0;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;">
+        <span style="color:var(--green);">91.2%</span><span style="color:#d97706;">2.6%</span><span style="color:var(--red);">6.2%</span>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--amber-bg);border-radius:6px;border:1px solid var(--amber-border);font-size:11.5px;color:#78350f;">
+        ⚠️ TSH abnormal rate (8.4%) is the most sensitive thyroid indicator. Slightly elevated in 36–45 female cohort (9.1%).
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 3: AGE-WISE -->
+<div class="section-label">03 — Age-wise Health Insights</div>
+
+<div class="card">
+  <div class="card-title">Risk Accelerates After 35 — The 36–45 Cohort is the Critical Intervention Window</div>
+  <div class="card-sub">The 36–45 band (38% of workforce) carries the steepest abnormal rates across lipids and diabetes. The 45+ cohort shows the highest absolute risk but smaller headcount.</div>
+
+  <div style="overflow-x:auto;margin-bottom:20px;">
+    <table class="insight-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>26–30<br><span style="font-weight:400;opacity:.7;">148 empl.</span></th>
+          <th>31–35<br><span style="font-weight:400;opacity:.7;">196 empl.</span></th>
+          <th>36–45<br><span style="font-weight:400;opacity:.7;">282 empl.</span></th>
+          <th>45+<br><span style="font-weight:400;opacity:.7;">116 empl.</span></th>
+          <th>Overall</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>❤️ <strong>Lipids</strong></td>
+          <td><span style="color:var(--amber);font-weight:700;">31.8%</span></td>
+          <td><span style="color:var(--red);font-weight:700;">38.2%</span></td>
+          <td><span style="color:var(--red);font-weight:700;">46.2%</span></td>
+          <td><span style="color:var(--red);font-weight:700;">44.0%</span></td>
+          <td><span style="color:var(--red);font-weight:700;">40.4%</span></td>
+        </tr>
+        <tr>
+          <td>🩸 <strong>Diabetes</strong></td>
+          <td><span style="color:var(--green);font-weight:700;">3.4%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">8.7%</span></td>
+          <td><span style="color:var(--red);font-weight:700;">18.4%</span></td>
+          <td><span style="color:var(--red);font-weight:700;">31.4%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">13.6%</span></td>
+        </tr>
+        <tr>
+          <td>🫁 <strong>Liver</strong></td>
+          <td><span style="color:var(--green);font-weight:700;">7.4%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">11.2%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">14.2%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">9.6%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">12.0%</span></td>
+        </tr>
+        <tr>
+          <td>🫘 <strong>Kidney</strong></td>
+          <td><span style="color:var(--green);font-weight:700;">1.4%</span></td>
+          <td><span style="color:var(--green);font-weight:700;">2.0%</span></td>
+          <td><span style="color:var(--green);font-weight:700;">3.2%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">5.2%</span></td>
+          <td><span style="color:var(--green);font-weight:700;">2.8%</span></td>
+        </tr>
+        <tr>
+          <td>🩺 <strong>Hemoglobin</strong></td>
+          <td><span style="color:var(--amber);font-weight:700;">4.7%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">5.6%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">5.7%</span></td>
+          <td><span style="color:var(--green);font-weight:700;">4.3%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">5.4%</span></td>
+        </tr>
+        <tr>
+          <td>🦋 <strong>Thyroid</strong></td>
+          <td><span style="color:var(--green);font-weight:700;">4.1%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">5.6%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">7.4%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">7.8%</span></td>
+          <td><span style="color:var(--amber);font-weight:700;">6.2%</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cohort Score (est.)</strong></td>
+          <td><strong style="color:var(--green);">~80</strong></td>
+          <td><strong style="color:var(--amber);">~75</strong></td>
+          <td><strong style="color:var(--red);">~67</strong></td>
+          <td><strong style="color:var(--red);">~59</strong></td>
+          <td><strong style="color:var(--amber);">71.4</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g3">
+    <div class="alert red">
+      <span class="alert-icon">🔴</span>
+      <div class="alert-body">
+        <div class="alert-title">36–45: Highest Modifiable Risk</div>
+        <div class="alert-text">46.2% lipid abnormality + 18.4% diabetes abnormal in the largest workforce cohort. This band has 10–15 productive years remaining — structured intervention now delivers maximum clinical and financial ROI.</div>
+      </div>
+    </div>
+    <div class="alert amber">
+      <span class="alert-icon">⏱️</span>
+      <div class="alert-body">
+        <div class="alert-title">45+: Compound Risk — Act Immediately</div>
+        <div class="alert-text">31.4% abnormal diabetes and 44.0% lipids in the 45+ group means nearly 1 in 2 senior employees carries dual cardiometabolic risk. Physician-led management and cardiac screening is urgent for this cohort.</div>
+      </div>
+    </div>
+    <div class="alert blue">
+      <span class="alert-icon">🌱</span>
+      <div class="alert-body">
+        <div class="alert-title">26–30: Prevention Window Open</div>
+        <div class="alert-text">Lipid abnormality at 31.8% in the youngest cohort signals early lifestyle risk. Intervening here — diet, movement, stress — is most cost-effective and prevents the sharp 36–45 spike.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 4: GENDER -->
+<div class="section-label">04 — Gender-wise Health Insights</div>
+
+<div class="card">
+  <div class="card-title">Distinct Risk Profiles Require Gender-Specific Programmes</div>
+  <div class="card-sub">Males carry a metabolic syndrome cluster (lipids + diabetes + liver). Females carry disproportionate anaemia and mild kidney risk. Both require dedicated programming.</div>
+
+  <div class="g2" style="margin-bottom:16px;">
+    <div>
+      <div style="background:linear-gradient(90deg,#1a3a5c,#1d4ed8);color:white;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px;font-weight:700;">♂ Male Workforce — 589 employees (79.4%)</div>
+      <table class="insight-table">
+        <thead><tr><th>Parameter</th><th>Abnormal %</th><th>Borderline %</th><th>Risk Level</th></tr></thead>
+        <tbody>
+          <tr><td>❤️ Lipids</td><td style="color:var(--red);font-weight:700;">43.8%</td><td>11.6%</td><td>🔴 Critical</td></tr>
+          <tr><td>🩸 Diabetes</td><td style="color:var(--red);font-weight:700;">15.8%</td><td>15.4%</td><td>🔴 High</td></tr>
+          <tr><td>🫁 Liver</td><td style="color:var(--amber);font-weight:700;">13.6%</td><td>2.0%</td><td>🟡 Moderate</td></tr>
+          <tr><td>🫘 Kidney</td><td style="color:var(--green);font-weight:700;">2.2%</td><td>3.0%</td><td>🟢 Low</td></tr>
+          <tr><td>🩺 Hemoglobin</td><td style="color:var(--green);font-weight:700;">2.0%</td><td>9.4%</td><td>🟢 Low</td></tr>
+          <tr><td>🦋 Thyroid</td><td style="color:var(--green);font-weight:700;">5.8%</td><td>2.4%</td><td>🟢 Low</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div style="background:linear-gradient(90deg,#7c3aed,#6d28d9);color:white;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px;font-weight:700;">♀ Female Workforce — 153 employees (20.6%)</div>
+      <table class="insight-table">
+        <thead><tr><th>Parameter</th><th>Abnormal %</th><th>Borderline %</th><th>Risk Level</th></tr></thead>
+        <tbody>
+          <tr><td>❤️ Lipids</td><td style="color:var(--amber);font-weight:700;">28.1%</td><td>10.8%</td><td>🟡 High</td></tr>
+          <tr><td>🩸 Diabetes</td><td style="color:var(--green);font-weight:700;">6.5%</td><td>12.4%</td><td>🟢 Moderate</td></tr>
+          <tr><td>🫁 Liver</td><td style="color:var(--green);font-weight:700;">5.2%</td><td>1.3%</td><td>🟢 Low</td></tr>
+          <tr><td>🫘 Kidney</td><td style="color:var(--amber);font-weight:700;">5.2%</td><td>5.9%</td><td>🟡 Moderate</td></tr>
+          <tr><td>🩺 Hemoglobin</td><td style="color:var(--red);font-weight:700;">14.4%</td><td>26.8%</td><td>🔴 Critical</td></tr>
+          <tr><td>🦋 Thyroid</td><td style="color:var(--amber);font-weight:700;">7.2%</td><td>3.1%</td><td>🟡 Moderate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="alert red">
+      <span class="alert-icon">♂</span>
+      <div class="alert-body">
+        <div class="alert-title">Male Workforce: Metabolic Syndrome Risk Cluster</div>
+        <div class="alert-text">43.8% abnormal lipids + 15.8% diabetes + 13.6% elevated liver enzymes — a classic <strong>metabolic syndrome risk cluster</strong> that significantly raises cardiac event probability for males over 40. Requires lifestyle management, weight monitoring, and annual physician consultation.</div>
+      </div>
+    </div>
+    <div class="alert purple">
+      <span class="alert-icon">♀</span>
+      <div class="alert-body">
+        <div class="alert-title">Female Workforce: Anaemia + Kidney Focus Needed</div>
+        <div class="alert-text">41.2% of female employees show borderline or abnormal hemoglobin — widespread iron deficiency anaemia causing fatigue and 15–20% estimated productivity loss. Combined with 11.1% kidney borderline/abnormal, a <strong>dedicated women's health programme</strong> is warranted: ferritin test, iron supplementation, UTI screening.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 5: BENCHMARK -->
+<div class="section-label">05 — Industry Benchmark Comparison</div>
+
+<div class="card">
+  <div class="card-title">Horizon Finance vs BFSI Industry Benchmark</div>
+  <div class="card-sub">Comparing abnormal rates against BFSI sector averages. Red = Horizon Finance is worse than sector; green = better than sector.</div>
+
+  <div style="display:grid;grid-template-columns:150px 1fr 80px 80px 80px;gap:8px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-3);border-bottom:2px solid var(--border-strong);padding-bottom:8px;margin-bottom:4px;">
+    <span>Parameter</span><span>Abnormal Distribution</span><span style="text-align:center;">Horizon</span><span style="text-align:center;">BFSI Avg</span><span style="text-align:center;">Delta</span>
+  </div>
+
+  <div class="bm-row">
+    <span>❤️ Lipids</span>
+    <div style="background:var(--surface-3);border-radius:3px;height:6px;"><div style="width:40.4%;background:var(--red);border-radius:3px;height:6px;"></div></div>
+    <span class="bm-val bm-worse">40.4%</span><span class="bm-val">20.0%</span><span class="bm-val bm-worse">+20.4 pts</span>
+  </div>
+  <div class="bm-row">
+    <span>🩸 Diabetes</span>
+    <div style="background:var(--surface-3);border-radius:3px;height:6px;"><div style="width:13.6%;background:var(--amber);border-radius:3px;height:6px;"></div></div>
+    <span class="bm-val bm-worse">13.6%</span><span class="bm-val">10.0%</span><span class="bm-val bm-worse">+3.6 pts</span>
+  </div>
+  <div class="bm-row">
+    <span>🫁 Liver</span>
+    <div style="background:var(--surface-3);border-radius:3px;height:6px;"><div style="width:12.0%;background:var(--amber);border-radius:3px;height:6px;"></div></div>
+    <span class="bm-val bm-worse">12.0%</span><span class="bm-val">10.0%</span><span class="bm-val bm-worse">+2.0 pts</span>
+  </div>
+  <div class="bm-row">
+    <span>🫘 Kidney</span>
+    <div style="background:var(--surface-3);border-radius:3px;height:6px;"><div style="width:2.8%;background:var(--green);border-radius:3px;height:6px;"></div></div>
+    <span class="bm-val bm-better">2.8%</span><span class="bm-val">4.5%</span><span class="bm-val bm-better">−1.7 pts</span>
+  </div>
+  <div class="bm-row">
+    <span>🩺 Hemoglobin</span>
+    <div style="background:var(--surface-3);border-radius:3px;height:6px;"><div style="width:5.4%;background:var(--green);border-radius:3px;height:6px;"></div></div>
+    <span class="bm-val">5.4%</span><span class="bm-val">5.5%</span><span class="bm-val bm-better">−0.1 pts</span>
+  </div>
+  <div class="bm-row">
+    <span>🦋 Thyroid</span>
+    <div style="background:var(--surface-3);border-radius:3px;height:6px;"><div style="width:6.2%;background:var(--amber);border-radius:3px;height:6px;"></div></div>
+    <span class="bm-val">6.2%</span><span class="bm-val">7.0%</span><span class="bm-val bm-better">−0.8 pts</span>
+  </div>
+
+  <div class="alert red" style="margin-top:16px;margin-bottom:0;">
+    <span class="alert-icon">📍</span>
+    <div class="alert-body">
+      <div class="alert-title">Lipids are Horizon Finance's Biggest Deviation — 20.4 pts Above Benchmark</div>
+      <div class="alert-text">At 40.4% abnormal vs the BFSI average of 20.0%, lipid health is the single most urgent intervention target. Kidney, hemoglobin, and thyroid are at or better than sector averages, showing good baseline health in those areas. Diabetes is 3.6 pts above benchmark — the second intervention priority.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 6: CRITICAL FINDINGS -->
+<div class="section-label">06 — Critical Findings &amp; Risk Summary</div>
+
+<div class="card">
+  <div class="card-title">What Demands Immediate HR &amp; Leadership Attention</div>
+  <div class="card-sub">Prioritised by workforce impact × clinical severity × preventability. These are actionable findings, not observations.</div>
+
+  <div class="alert red" style="margin-bottom:10px;">
+    <span class="alert-icon">🔴</span>
+    <div class="alert-body">
+      <div class="alert-title">Priority 1 — Lipid Crisis: 40.4% Abnormal — 2 in 5 Employees at Cardiovascular Risk</div>
+      <div class="alert-text">This is the most alarming finding. 40.4% abnormal lipids — 20 pts above BFSI benchmark — means approximately 300 employees have dangerous lipid profiles. Rate climbs to 46.2% in the 36–45 cohort. Combined with 13.6% diabetes abnormality, compound CVD risk affects an estimated 1 in 3 employees. <strong>Action: Lipid + Cardiac Risk Management Programme — statin counselling, dietary coaching, cardiac screening for all 45+ employees.</strong></div>
+    </div>
+  </div>
+
+  <div class="alert red" style="margin-bottom:10px;">
+    <span class="alert-icon">🔴</span>
+    <div class="alert-body">
+      <div class="alert-title">Priority 2 — Pre-Diabetes Pipeline: 14.8% Borderline (≈110 Employees)</div>
+      <div class="alert-text">Nearly 1 in 7 employees is pre-diabetic. Without structured intervention, 50–70% will convert to Type 2 diabetes within 5 years. The 36–45 cohort shows 18.4% abnormal and the 45+ cohort 31.4%. <strong>Action: 6-month Diabetes Prevention Programme (DPP) — nutrition coaching + movement targets for all borderline HbA1c employees. Evidence shows 58% reduction in Type 2 conversion.</strong></div>
+    </div>
+  </div>
+
+  <div class="alert amber" style="margin-bottom:10px;">
+    <span class="alert-icon">🟡</span>
+    <div class="alert-body">
+      <div class="alert-title">Priority 3 — Female Anaemia: 41.2% Combined Borderline/Abnormal Hemoglobin in Women</div>
+      <div class="alert-text">Iron deficiency anaemia at this prevalence causes fatigue, reduced cognitive performance, and estimated 15–20% productivity loss per affected female employee. <strong>Action: Iron panel + ferritin test for all female employees. Supplement programme, dietary iron counselling, and a confidential women's wellness track.</strong></div>
+    </div>
+  </div>
+
+  <div class="alert amber" style="margin-bottom:10px;">
+    <span class="alert-icon">🟡</span>
+    <div class="alert-body">
+      <div class="alert-title">Priority 4 — Liver Abnormality: 12.0% Overall, 13.6% in Males</div>
+      <div class="alert-text">ALT/SGPT elevation consistent with NAFLD (Non-Alcoholic Fatty Liver Disease) — the silent companion to metabolic syndrome in sedentary BFSI workforces. Links directly to the lipids + diabetes risk cluster. <strong>Action: Ultrasound abdomen recommendation + dietary counselling for all abnormal liver enzyme employees.</strong></div>
+    </div>
+  </div>
+
+  <div class="alert teal" style="margin-bottom:0;">
+    <span class="alert-icon">🟢</span>
+    <div class="alert-body">
+      <div class="alert-title">Strength — Kidney Function: 93.8% Normal, Best-in-Benchmark</div>
+      <div class="alert-text">Renal health is Horizon Finance's strongest clinical signal — 2.8% abnormal against a BFSI benchmark of 4.5%. This suggests good hydration habits and no occupational renal risk. Maintain by continuing annual AHC with creatinine panel.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 7: RECOMMENDATIONS -->
+<div class="section-label">07 — Recommended Wellness Interventions</div>
+
+<div class="card">
+  <div class="card-title">What Should Horizon Finance Do Next?</div>
+  <div class="card-sub">Prioritised intervention plan. Each recommendation is mapped to a specific risk finding, target population, and measurable expected outcome.</div>
+
+  <div class="rec-card">
+    <div class="rec-card-head">
+      <div>
+        <div class="rec-label">Cardiovascular Risk · All Employees 35+ · Both Genders</div>
+        <div class="rec-title">❤️ Lipid &amp; Cardiac Risk Management Programme</div>
+      </div>
+      <span class="rec-priority p1">Priority 1</span>
+    </div>
+    <div class="rec-card-body">
+      Enrol all employees with abnormal LDL or Triglycerides (~300 employees) in a structured 3-month programme: teleconsultation with cardiologist, monthly follow-up, DASH diet guide (Indian context), step-count tracking. For 45+ employees with both lipid + diabetes abnormality, recommend Stress Echo or TMT through ekincare's diagnostic network. Run quarterly "Know Your Numbers" camps at office. <strong>Expected impact: 15–20% reduction in abnormal lipid rate within 6 months.</strong>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-card-head">
+      <div>
+        <div class="rec-label">Diabetes Prevention · 36–45 and 45+ Cohorts</div>
+        <div class="rec-title">🩸 Diabetes Prevention Programme (DPP) for Pre-Diabetics</div>
+      </div>
+      <span class="rec-priority p1">Priority 1</span>
+    </div>
+    <div class="rec-card-body">
+      Identify all ~110 borderline HbA1c employees. Enrol in 6-month digital DPP: nutrition coaching, 150 min/week movement goal, fortnightly check-in via ekincare app. Pre-diabetes is reversible — clinical evidence shows 58% reduction in Type 2 conversion with structured coaching. Focus on 36–45 cohort first (largest volume + highest ROI window). <strong>Expected impact: 40–50% of borderline employees restored to normal range within 12 months.</strong>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-card-head">
+      <div>
+        <div class="rec-label">Women's Health · All 153 Female Employees</div>
+        <div class="rec-title">♀ Women's Wellness Programme — Iron, Renal &amp; Thyroid Focus</div>
+      </div>
+      <span class="rec-priority p1">Priority 1</span>
+    </div>
+    <div class="rec-card-body">
+      Female-specific AHC add-on: ferritin + serum iron (anaemia root cause), urine culture (UTI screening), TSH + free T4 (thyroid follow-up), gynaecological consultation. Iron + folic acid supplement programme for all borderline hemoglobin employees. Confidential, app-based tracking via ekincare. Directly addresses the 41.2% borderline/abnormal hemoglobin finding and elevated kidney borderline rate. <strong>Expected impact: Measurable reduction in female anaemia prevalence within 6–9 months.</strong>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-card-head">
+      <div>
+        <div class="rec-label">Liver Health · Male Employees 35+ </div>
+        <div class="rec-title">🫁 Liver Health Monitoring — NAFLD Screening</div>
+      </div>
+      <span class="rec-priority p2">Priority 2</span>
+    </div>
+    <div class="rec-card-body">
+      13.6% ALT/SGPT elevation in males is consistent with NAFLD. For affected employees: ultrasound abdomen recommendation, lipid panel correlation, dietary counselling, and EAP alcohol counselling for privacy-protected self-reporting. This is part of the same metabolic syndrome cluster as lipids and diabetes — treating it in isolation delivers limited results. <strong>Expected impact: Early NAFLD detection prevents progression to NASH and cirrhosis.</strong>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-card-head">
+      <div>
+        <div class="rec-label">Mental Wellbeing · All Employees</div>
+        <div class="rec-title">🧠 EAP &amp; Stress Management — The Hidden Driver of Metabolic Disease</div>
+      </div>
+      <span class="rec-priority p2">Priority 2</span>
+    </div>
+    <div class="rec-card-body">
+      Chronic stress drives cortisol dysregulation — directly causing elevated blood sugar, dyslipidaemia, and liver enzyme elevation. BFSI employees report 2.3× higher occupational stress vs national average. Recommend: EAP with 8 free telecounselling sessions/year, quarterly stress pulse survey, manager mental health training. Treating metabolic disease without addressing stress delivers partial results only. <strong>Expected impact: 10–15% improvement in overall health score within 12 months when combined with physical wellness interventions.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECTION 8: METHODOLOGY -->
+<div class="section-label">08 — Methodology &amp; Scoring Framework</div>
+
+<div class="card">
+  <div class="card-title">How the Health Score is Computed</div>
+  <div class="card-sub">Full transparency on the scoring framework — replicable and auditable by your HR team.</div>
+
+  <div class="g2">
+    <div style="background:var(--surface-2);border-radius:10px;padding:18px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);margin-bottom:12px;">PARAMETER WEIGHTS — Rationale</div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <thead><tr>
+          <th style="padding:7px 0;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-3);border-bottom:1px solid var(--border);">Parameter</th>
+          <th style="padding:7px 0;text-align:center;border-bottom:1px solid var(--border);color:var(--ink-3);font-size:10.5px;text-transform:uppercase;">Weight</th>
+          <th style="padding:7px 0;text-align:left;border-bottom:1px solid var(--border);color:var(--ink-3);font-size:10.5px;text-transform:uppercase;">Why</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:8px 0;">❤️ Lipids</td><td style="text-align:center;font-weight:700;">25%</td><td style="color:var(--ink-3);">Leading NCD burden in Indian BFSI; #1 cardiac risk driver</td></tr>
+          <tr><td style="padding:8px 0;">🩸 Diabetes</td><td style="text-align:center;font-weight:700;">25%</td><td style="color:var(--ink-3);">India is diabetes capital; BFSI has 2× national prevalence</td></tr>
+          <tr><td style="padding:8px 0;">🫁 Liver</td><td style="text-align:center;font-weight:700;">15%</td><td style="color:var(--ink-3);">NAFLD links to metabolic syndrome in sedentary workers</td></tr>
+          <tr><td style="padding:8px 0;">🫘 Kidney</td><td style="text-align:center;font-weight:700;">15%</td><td style="color:var(--ink-3);">Silent prevalence in diabetes-affected employees</td></tr>
+          <tr><td style="padding:8px 0;">🩺 Hemoglobin</td><td style="text-align:center;font-weight:700;">10%</td><td style="color:var(--ink-3);">Productivity + cognition; critical for female workforce</td></tr>
+          <tr><td style="padding:8px 0;">🦋 Thyroid</td><td style="text-align:center;font-weight:700;">10%</td><td style="color:var(--ink-3);">Under-detected; fatigue + mood driver in high-stress roles</td></tr>
+          <tr style="font-weight:700;"><td style="padding:8px 0;border-top:1px solid var(--border);">Total</td><td style="text-align:center;border-top:1px solid var(--border);">100%</td><td style="border-top:1px solid var(--border);">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:var(--surface-2);border-radius:10px;padding:18px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);margin-bottom:12px;">SCORING FORMULA</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--brand);color:white;border-radius:8px;padding:14px;line-height:2;margin-bottom:14px;">
+        Component Score<br>
+        = 100 − (Abnormal% × 1.5<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;+ Borderline% × 0.5) × 100<br><br>
+        Org Score<br>
+        = Σ (Weight × Component Score) / 100
+      </div>
+      <div style="font-size:11px;color:var(--ink-2);line-height:1.7;">
+        <strong>Score Bands:</strong><br>
+        🟢 85–100: Excellent — proactive maintenance only<br>
+        🟡 70–84: Moderate Risk — targeted intervention needed<br>
+        🔴 Below 70: High Risk — urgent programme required<br><br>
+        <strong>Note:</strong> This is a <em>sample report</em> using simulated data for demonstration purposes. Your actual report will be generated from your organisation's real AHC results, processed securely via the ekincare platform.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <strong>Prepared by ekincare Health Intelligence Team</strong> · June 2026<br>
+  <span style="color:var(--red);font-weight:600;">⚠️ SAMPLE REPORT — All data is fictitious. For demonstration only.</span><br>
+  This format is illustrative of the reports ekincare generates from real Annual Health Check data.<br><br>
+  <span style="color:var(--ink-3);font-size:10.5px;">
+    © 2026 ekincare All rights reserved. This document is confidential and proprietary.<br>
+    Unauthorised sharing, reproduction, or replication of this report or its methodology is strictly prohibited and may attract legal action.<br>
+    For enquiries: <strong>csm@ekincare.com</strong> &nbsp;|&nbsp; Legal: <strong>legal.team@ekincare.com</strong>
+  </span>
+</div>
+
+</div><!-- .page -->
+</body>
+</html>

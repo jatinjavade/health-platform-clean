@@ -55,6 +55,15 @@ async def bulk_upload_reports(
     # 4. Register BatchFiles
     files_data = []
     for fname, pdf_bytes in valid_files:
+        # Optional: Uncomment to archive uploaded PDFs to AWS S3 (requires boto3 & S3_BUCKET_NAME)
+        # import boto3
+        # if settings.S3_BUCKET_NAME:
+        #     boto3.client("s3").put_object(
+        #         Bucket=settings.S3_BUCKET_NAME,
+        #         Key=f"reports/{batch.id}/{fname}",
+        #         Body=pdf_bytes,
+        #         ServerSideEncryption="AES256",
+        #     )
         bf = BatchFile(batch_id=batch.id, filename=fname, status="PENDING")
         db.add(bf)
         db.commit()

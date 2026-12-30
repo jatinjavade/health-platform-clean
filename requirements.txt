@@ -20,3 +20,6 @@ pillow==12.3.0
 # Multimodal Vision AI & HTTP Client
 google-genai==2.24.0
 requests==2.34.2
+
+# Optional: AWS S3 Report Storage (uncomment when deploying to AWS S3)
+# boto3>=1.34.0

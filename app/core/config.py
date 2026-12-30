@@ -25,7 +25,6 @@ class Settings(BaseSettings):
     
     # Storage Directory
     STORAGE_DIR: str = os.getenv("STORAGE_DIR", "./storage")
-    ALLOWED_ORIGINS: str = os.getenv("ALLOWED_ORIGINS", "*")
 
     # CORS Allowed Origins (comma-separated in .env, e.g. "https://app.example.com,https://admin.example.com")
     ALLOWED_ORIGINS: str = os.getenv("ALLOWED_ORIGINS", "*")

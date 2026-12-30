@@ -1,25 +1,22 @@
 # Core Web Framework & Server
-fastapi>=0.110.0
-uvicorn[standard]>=0.28.0
-python-multipart>=0.0.9
+fastapi==0.141.1
+uvicorn[standard]==0.53.0
+python-multipart==0.0.32
 
 # Database & ORM
-SQLAlchemy>=2.0.0
-pymysql>=1.1.0
-cryptography>=42.0.0
+SQLAlchemy==2.0.54
+pymysql==1.2.3
+cryptography==50.0.1
 
 # Settings & Data Validation
-pydantic>=2.7.0
-pydantic-settings>=2.2.0
-python-dotenv>=1.0.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.3
 
 # PDF & Document Processing
-pymupdf>=1.24.0
-pillow>=10.0.0
+pymupdf==1.28.2
+pillow==12.3.0
 
 # Multimodal Vision AI & HTTP Client
-google-genai>=2.0.0
-requests>=2.31.0
-
-# Optional: Local Offline OCR (requires Tesseract binary installed)
-pytesseract>=0.3.10
+google-genai==2.24.0
+requests==2.34.2
